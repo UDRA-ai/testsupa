@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Community Z - A modern WhatsApp-like messaging application">
+    <meta name="theme-color" content="#075e54">
+    <title>Community Z - Connect with Friends</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    
+    <!-- Preconnect to external services -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/friends.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/call.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="theme-light">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <div class="logo-icon">
+                    <span class="material-icons">forum</span>
+                </div>
+                <h1 class="logo-text">Community Z</h1>
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <p class="loading-text">Connecting you to your community...</p>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app" class="app-container" style="display: none;">
+        
+        <!-- Navigation Header -->
+        <header id="app-header" class="app-header">
+            <div class="header-content">
+                <button id="back-button" class="header-button back-button" style="display: none;">
+                    <span class="material-icons">arrow_back</span>
+                </button>
+                
+                <div class="header-title">
+                    <h1 id="header-title-text">Community Z</h1>
+                    <span id="header-subtitle" class="header-subtitle"></span>
+                </div>
+                
+                <div class="header-actions">
+                    <button id="search-button" class="header-button search-button">
+                        <span class="material-icons">search</span>
+                    </button>
+                    <button id="theme-toggle" class="header-button theme-button">
+                        <span class="material-icons">dark_mode</span>
+                    </button>
+                    <button id="menu-button" class="header-button menu-button">
+                        <span class="material-icons">more_vert</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div id="search-bar" class="search-bar" style="display: none;">
+                <div class="search-input-container">
+                    <span class="material-icons search-icon">search</span>
+                    <input type="text" id="search-input" placeholder="Search friends, messages..." class="search-input">
+                    <button id="search-clear" class="search-clear-button" style="display: none;">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            
+            <!-- Authentication Page -->
+            <section id="auth-page" class="page auth-page active">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <div class="logo-icon large">
+                                <span class="material-icons">forum</span>
+                            </div>
+                            <h1 class="auth-title">Welcome to Community Z</h1>
+                            <p class="auth-subtitle">Connect with friends and family through secure messaging and calls</p>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-forms">
+                        <!-- Login Form -->
+                        <form id="login-form" class="auth-form active">
+                            <div class="form-header">
+                                <h2>Sign In</h2>
+                                <p>Welcome back! Please sign in to your account.</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-email" class="form-label">Email Address</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">email</span>
+                                    <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
+                                </div>
+                                <span class="form-error" id="login-email-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password" class="form-label">Password</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">lock</span>
+                                    <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                                    <button type="button" class="password-toggle" id="login-password-toggle">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <span class="form-error" id="login-password-error"></span>
+                            </div>
+                            
+                            <div class="form-options">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="remember-me">
+                                    <span class="checkmark"></span>
+                                    Remember me
+                                </label>
+                                <a href="#" class="forgot-password" id="forgot-password-link">Forgot Password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full" id="login-submit">
+                                <span class="btn-text">Sign In</span>
+                                <span class="btn-spinner" style="display: none;">
+                                    <span class="spinner"></span>
+                                </span>
+                            </button>
+                            
+                            <div class="form-footer">
+                                <p>Don't have an account? <a href="#" class="auth-switch" id="show-signup">Sign Up</a></p>
+                            </div>
+                        </form>
+                        
+                        <!-- Signup Form -->
+                        <form id="signup-form" class="auth-form">
+                            <div class="form-header">
+                                <h2>Create Account</h2>
+                                <p>Join Community Z and start connecting with friends.</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-username" class="form-label">Username</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">person</span>
+                                    <input type="text" id="signup-username" class="form-input" placeholder="Choose a unique username" required>
+                                </div>
+                                <span class="form-error" id="signup-username-error"></span>
+                                <span class="form-help">This will be your unique identifier on Community Z</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-fullname" class="form-label">Full Name</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">badge</span>
+                                    <input type="text" id="signup-fullname" class="form-input" placeholder="Enter your full name">
+                                </div>
+                                <span class="form-error" id="signup-fullname-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-email" class="form-label">Email Address</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">email</span>
+                                    <input type="email" id="signup-email" class="form-input" placeholder="Enter your email" required>
+                                </div>
+                                <span class="form-error" id="signup-email-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-password" class="form-label">Password</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">lock</span>
+                                    <input type="password" id="signup-password" class="form-input" placeholder="Create a strong password" required>
+                                    <button type="button" class="password-toggle" id="signup-password-toggle">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <span class="form-error" id="signup-password-error"></span>
+                                <div class="password-strength" id="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill"></div>
+                                    </div>
+                                    <span class="strength-text">Password strength</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-confirm-password" class="form-label">Confirm Password</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">lock</span>
+                                    <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required>
+                                    <button type="button" class="password-toggle" id="signup-confirm-password-toggle">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <span class="form-error" id="signup-confirm-password-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="avatar-upload" class="form-label">Profile Picture (Optional)</label>
+                                <div class="avatar-upload-container">
+                                    <div class="avatar-preview" id="avatar-preview">
+                                        <span class="material-icons">person</span>
+                                    </div>
+                                    <div class="avatar-upload-controls">
+                                        <input type="file" id="avatar-upload" accept="image/*" class="avatar-input">
+                                        <label for="avatar-upload" class="btn btn-secondary btn-small">
+                                            <span class="material-icons">photo_camera</span>
+                                            Choose Photo
+                                        </label>
+                                        <button type="button" id="avatar-remove" class="btn btn-text btn-small" style="display: none;">
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="form-error" id="avatar-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="terms-agreement" required>
+                                    <span class="checkmark"></span>
+                                    I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="privacy-link">Privacy Policy</a>
+                                </label>
+                                <span class="form-error" id="terms-error"></span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full" id="signup-submit">
+                                <span class="btn-text">Create Account</span>
+                                <span class="btn-spinner" style="display: none;">
+                                    <span class="spinner"></span>
+                                </span>
+                            </button>
+                            
+                            <div class="form-footer">
+                                <p>Already have an account? <a href="#" class="auth-switch" id="show-login">Sign In</a></p>
+                            </div>
+                        </form>
+                        
+                        <!-- Password Reset Form -->
+                        <form id="reset-form" class="auth-form">
+                            <div class="form-header">
+                                <h2>Reset Password</h2>
+                                <p>Enter your email address and we'll send you a reset link.</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="reset-email" class="form-label">Email Address</label>
+                                <div class="input-container">
+                                    <span class="material-icons input-icon">email</span>
+                                    <input type="email" id="reset-email" class="form-input" placeholder="Enter your email" required>
+                                </div>
+                                <span class="form-error" id="reset-email-error"></span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full" id="reset-submit">
+                                <span class="btn-text">Send Reset Link</span>
+                                <span class="btn-spinner" style="display: none;">
+                                    <span class="spinner"></span>
+                                </span>
+                            </button>
+                            
+                            <div class="form-footer">
+                                <p>Remember your password? <a href="#" class="auth-switch" id="back-to-login">Sign In</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Friends List Page -->
+            <section id="friends-page" class="page friends-page">
+                <div class="friends-container">
+                    
+                    <!-- Friends Navigation Tabs -->
+                    <div class="friends-tabs">
+                        <button class="tab-button active" data-tab="friends-list">
+                            <span class="material-icons">people</span>
+                            <span class="tab-text">Friends</span>
+                            <span class="tab-badge" id="friends-count">0</span>
+                        </button>
+                        <button class="tab-button" data-tab="friend-requests">
+                            <span class="material-icons">person_add</span>
+                            <span class="tab-text">Requests</span>
+                            <span class="tab-badge" id="requests-count">0</span>
+                        </button>
+                        <button class="tab-button" data-tab="blocked-users">
+                            <span class="material-icons">block</span>
+                            <span class="tab-text">Blocked</span>
+                            <span class="tab-badge" id="blocked-count">0</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Add Friend Section -->
+                    <div class="add-friend-section">
+                        <div class="add-friend-form">
+                            <div class="input-container">
+                                <span class="material-icons input-icon">search</span>
+                                <input type="text" id="friend-search-input" class="form-input" placeholder="Search by username or email...">
+                                <button type="button" id="add-friend-button" class="btn btn-primary btn-small">
+                                    <span class="material-icons">person_add</span>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        <div id="search-results" class="search-results" style="display: none;"></div>
+                    </div>
+                    
+                    <!-- Friends List Tab Content -->
+                    <div id="friends-list" class="tab-content active">
+                        <div class="friends-list-container">
+                            <div id="friends-list-empty" class="empty-state">
+                                <div class="empty-icon">
+                                    <span class="material-icons">people_outline</span>
+                                </div>
+                                <h3>No Friends Yet</h3>
+                                <p>Start connecting by adding friends using their username or email address.</p>
+                            </div>
+                            <div id="friends-list-content" class="friends-list-content" style="display: none;">
+                                <!-- Friends will be dynamically inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Friend Requests Tab Content -->
+                    <div id="friend-requests" class="tab-content">
+                        <div class="requests-container">
+                            <div class="requests-section">
+                                <h3 class="section-title">Incoming Requests</h3>
+                                <div id="incoming-requests" class="requests-list">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">
+                                            <span class="material-icons">inbox</span>
+                                        </div>
+                                        <p>No incoming friend requests</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="requests-section">
+                                <h3 class="section-title">Sent Requests</h3>
+                                <div id="sent-requests" class="requests-list">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">
+                                            <span class="material-icons">outbox</span>
+                                        </div>
+                                        <p>No sent friend requests</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Blocked Users Tab Content -->
+                    <div id="blocked-users" class="tab-content">
+                        <div class="blocked-container">
+                            <div id="blocked-list-empty" class="empty-state">
+                                <div class="empty-icon">
+                                    <span class="material-icons">block</span>
+                                </div>
+                                <h3>No Blocked Users</h3>
+                                <p>Users you block will appear here. You can unblock them anytime.</p>
+                            </div>
+                            <div id="blocked-list-content" class="blocked-list-content" style="display: none;">
+                                <!-- Blocked users will be dynamically inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Page -->
+            <section id="chat-page" class="page chat-page">
+                <div class="chat-container">
+                    
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <div class="user-avatar">
+                                <img id="chat-user-avatar" src="" alt="User Avatar" class="avatar-image">
+                                <div class="user-status" id="chat-user-status"></div>
+                            </div>
+                            <div class="user-details">
+                                <h3 id="chat-user-name" class="user-name"></h3>
+                                <span id="chat-user-status-text" class="user-status-text">Last seen recently</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-actions">
+                            <button class="chat-action-button" id="audio-call-button" title="Audio Call">
+                                <span class="material-icons">call</span>
+                            </button>
+                            <button class="chat-action-button" id="video-call-button" title="Video Call">
+                                <span class="material-icons">videocam</span>
+                            </button>
+                            <button class="chat-action-button" id="chat-info-button" title="Chat Info">
+                                <span class="material-icons">info</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Container -->
+                    <div class="messages-container" id="messages-container">
+                        <div class="messages-list" id="messages-list">
+                            <!-- Messages will be dynamically inserted here -->
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                            <div class="typing-avatar">
+                                <img src="" alt="User Avatar" class="avatar-image">
+                            </div>
+                            <div class="typing-bubble">
+                                <div class="typing-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Message Input Area -->
+                    <div class="message-input-area">
+                        <div class="message-input-container">
+                            <button class="input-action-button" id="attach-button" title="Attach File">
+                                <span class="material-icons">attach_file</span>
+                            </button>
+                            
+                            <div class="message-input-wrapper">
+                                <div class="message-input" id="message-input" contenteditable="true" data-placeholder="Type a message..."></div>
+                                <button class="input-action-button" id="emoji-button" title="Add Emoji">
+                                    <span class="material-icons">sentiment_satisfied</span>
+                                </button>
+                            </div>
+                            
+                            <button class="send-button" id="send-button" disabled>
+                                <span class="material-icons">send</span>
+                            </button>
+                            
+                            <button class="voice-button" id="voice-button" title="Voice Message">
+                                <span class="material-icons">mic</span>
+                            </button>
+                        </div>
+                        
+                        <!-- File Upload Preview -->
+                        <div class="file-preview" id="file-preview" style="display: none;">
+                            <div class="file-preview-content">
+                                <div class="file-preview-item">
+                                    <div class="file-thumbnail" id="file-thumbnail"></div>
+                                    <div class="file-info">
+                                        <span class="file-name" id="file-name"></span>
+                                        <span class="file-size" id="file-size"></span>
+                                    </div>
+                                    <button class="file-remove" id="file-remove">
+                                        <span class="material-icons">close</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Voice Recording UI -->
+                        <div class="voice-recording" id="voice-recording" style="display: none;">
+                            <div class="recording-content">
+                                <div class="recording-indicator">
+                                    <span class="material-icons recording-icon">mic</span>
+                                    <span class="recording-text">Recording...</span>
+                                </div>
+                                <div class="recording-timer" id="recording-timer">00:00</div>
+                                <div class="recording-actions">
+                                    <button class="recording-action cancel" id="cancel-recording">
+                                        <span class="material-icons">close</span>
+                                    </button>
+                                    <button class="recording-action send" id="send-recording">
+                                        <span class="material-icons">send</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hidden file input -->
+                <input type="file" id="file-input" accept="image/*,video/*,audio/*" style="display: none;">
+            </section>
+
+            <!-- Call Page -->
+            <section id="call-page" class="page call-page">
+                <div class="call-container">
+                    
+                    <!-- Call Header -->
+                    <div class="call-header">
+                        <div class="call-user-info">
+                            <div class="call-avatar">
+                                <img id="call-user-avatar" src="" alt="User Avatar" class="avatar-image">
+                            </div>
+                            <div class="call-details">
+                                <h2 id="call-user-name" class="call-user-name"></h2>
+                                <span id="call-status" class="call-status">Connecting...</span>
+                                <span id="call-duration" class="call-duration" style="display: none;">00:00</span>
+                            </div>
+                        </div>
+                        
+                        <button class="call-minimize" id="call-minimize" title="Minimize">
+                            <span class="material-icons">minimize</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Video Container -->
+                    <div class="video-container" id="video-container">
+                        <!-- Remote Video -->
+                        <video id="remote-video" class="remote-video" autoplay playsinline></video>
+                        
+                        <!-- Local Video -->
+                        <div class="local-video-container">
+                            <video id="local-video" class="local-video" autoplay playsinline muted></video>
+                            <button class="video-toggle-button" id="local-video-toggle" title="Toggle Camera">
+                                <span class="material-icons">videocam</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Audio Only Placeholder -->
+                        <div class="audio-call-placeholder" id="audio-call-placeholder" style="display: none;">
+                            <div class="audio-avatar">
+                                <img id="audio-user-avatar" src="" alt="User Avatar" class="avatar-image">
+                            </div>
+                            <div class="audio-waves">
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Call Controls -->
+                    <div class="call-controls">
+                        <div class="call-controls-container">
+                            <button class="call-control-button mute-button" id="mute-button" title="Mute">
+                                <span class="material-icons">mic</span>
+                            </button>
+                            
+                            <button class="call-control-button camera-button" id="camera-button" title="Camera" style="display: none;">
+                                <span class="material-icons">videocam</span>
+                            </button>
+                            
+                            <button class="call-control-button speaker-button" id="speaker-button" title="Speaker">
+                                <span class="material-icons">volume_up</span>
+                            </button>
+                            
+                            <button class="call-control-button screen-share-button" id="screen-share-button" title="Share Screen" style="display: none;">
+                                <span class="material-icons">screen_share</span>
+                            </button>
+                            
+                            <button class="call-control-button end-call-button" id="end-call-button" title="End Call">
+                                <span class="material-icons">call_end</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Call Stats (Debug Info) -->
+                    <div class="call-stats" id="call-stats" style="display: none;">
+                        <div class="stats-content">
+                            <div class="stat-item">
+                                <span class="stat-label">Connection:</span>
+                                <span class="stat-value" id="connection-state">connecting</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Audio:</span>
+                                <span class="stat-value" id="audio-stats">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Video:</span>
+                                <span class="stat-value" id="video-stats">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation (Mobile) -->
+        <nav id="bottom-nav" class="bottom-nav">
+            <button class="nav-item active" data-page="friends">
+                <span class="material-icons">people</span>
+                <span class="nav-label">Friends</span>
+            </button>
+            <button class="nav-item" data-page="chats">
+                <span class="material-icons">chat</span>
+                <span class="nav-label">Chats</span>
+            </button>
+            <button class="nav-item" data-page="calls">
+                <span class="material-icons">call</span>
+                <span class="nav-label">Calls</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+                <span class="material-icons">settings</span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals and Overlays -->
+    
+    <!-- User Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Profile Settings</h2>
+                <button class="modal-close" id="profile-modal-close">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-section">
+                    <div class="profile-avatar-section">
+                        <div class="profile-avatar">
+                            <img id="profile-avatar-img" src="" alt="Profile Avatar" class="avatar-image">
+                            <button class="avatar-edit-button" id="profile-avatar-edit">
+                                <span class="material-icons">photo_camera</span>
+                            </button>
+                        </div>
+                        <input type="file" id="profile-avatar-input" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label for="profile-username" class="form-label">Username</label>
+                            <input type="text" id="profile-username" class="form-input" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-fullname" class="form-label">Full Name</label>
+                            <input type="text" id="profile-fullname" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-email" class="form-label">Email</label>
+                            <input type="email" id="profile-email" class="form-input" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profile-bio" class="form-label">Bio</label>
+                            <textarea id="profile-bio" class="form-textarea" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="profile-cancel">Cancel</button>
+                <button class="btn btn-primary" id="profile-save">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 id="confirm-title">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+                <button class="btn btn-primary" id="confirm-ok">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu" style="display: none;">
+        <div class="context-menu-content">
+            <!-- Context menu items will be dynamically inserted -->
+        </div>
+    </div>
+
+    <!-- Emoji Picker -->
+    <div id="emoji-picker" class="emoji-picker" style="display: none;">
+        <div class="emoji-picker-content">
+            <div class="emoji-categories">
+                <button class="emoji-category active" data-category="recent">
+                    <span class="material-icons">access_time</span>
+                </button>
+                <button class="emoji-category" data-category="smileys">
+                    <span class="material-icons">sentiment_satisfied</span>
+                </button>
+                <button class="emoji-category" data-category="people">
+                    <span class="material-icons">people</span>
+                </button>
+                <button class="emoji-category" data-category="nature">
+                    <span class="material-icons">eco</span>
+                </button>
+                <button class="emoji-category" data-category="food">
+                    <span class="material-icons">restaurant</span>
+                </button>
+                <button class="emoji-category" data-category="activities">
+                    <span class="material-icons">sports_soccer</span>
+                </button>
+                <button class="emoji-category" data-category="travel">
+                    <span class="material-icons">flight</span>
+                </button>
+                <button class="emoji-category" data-category="objects">
+                    <span class="material-icons">lightbulb</span>
+                </button>
+                <button class="emoji-category" data-category="symbols">
+                    <span class="material-icons">tag</span>
+                </button>
+                <button class="emoji-category" data-category="flags">
+                    <span class="material-icons">flag</span>
+                </button>
+            </div>
+            <div class="emoji-grid" id="emoji-grid">
+                <!-- Emojis will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Install Prompt -->
+    <div id="pwa-install-prompt" class="pwa-prompt" style="display: none;">
+        <div class="pwa-prompt-content">
+            <div class="pwa-prompt-icon">
+                <span class="material-icons">get_app</span>
+            </div>
+            <div class="pwa-prompt-text">
+                <h4>Install Community Z</h4>
+                <p>Get the full app experience with offline access and notifications.</p>
+            </div>
+            <div class="pwa-prompt-actions">
+                <button class="btn btn-text" id="pwa-dismiss">Not now</button>
+                <button class="btn btn-primary" id="pwa-install">Install</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+    
+    <!-- Core Application Scripts -->
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/utils/constants.js"></script>
+    <script type="module" src="js/utils/helpers.js"></script>
+    <script type="module" src="js/utils/validation.js"></script>
+    <script type="module" src="js/utils/storage.js"></script>
+    <script type="module" src="js/utils/notifications.js"></script>
+    <script type="module" src="js/modules/supabaseClient.js"></script>
+    <script type="module" src="js/modules/auth.js"></script>
+    <script type="module" src="js/modules/router.js"></script>
+    <script type="module" src="js/modules/ui.js"></script>
+    <script type="module" src="js/modules/friends.js"></script>
+    <script type="module" src="js/modules/chat.js"></script>
+    <script type="module" src="js/modules/webrtc.js"></script>
+    <script type="module" src="js/modules/offline.js"></script>
+    <script type="module" src="js/modules/pwa.js"></script>
+    <script type="module" src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+

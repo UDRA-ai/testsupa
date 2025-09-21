@@ -1,0 +1,447 @@
+/* CSS Custom Properties (Variables) for Community Z */
+
+:root {
+  /* Primary Colors - WhatsApp-inspired palette */
+  --primary-color: #075e54;
+  --primary-light: #128c7e;
+  --primary-dark: #054740;
+  --secondary-color: #25d366;
+  --secondary-light: #4fda85;
+  --secondary-dark: #1ba84a;
+  
+  /* Accent Colors */
+  --accent-blue: #34b7f1;
+  --accent-blue-light: #5cc5f3;
+  --accent-blue-dark: #2a92c1;
+  --accent-red: #dc3545;
+  --accent-red-light: #e15765;
+  --accent-red-dark: #b02a37;
+  --accent-orange: #ff9500;
+  --accent-orange-light: #ffab33;
+  --accent-orange-dark: #cc7700;
+  --accent-purple: #8e44ad;
+  --accent-purple-light: #a569bd;
+  --accent-purple-dark: #71368a;
+  
+  /* Neutral Colors - Light Theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #e9ecef;
+  --bg-chat: #e5ddd5;
+  --bg-message-sent: #dcf8c6;
+  --bg-message-received: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.5);
+  --bg-modal: rgba(0, 0, 0, 0.8);
+  
+  /* Text Colors - Light Theme */
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #ffffff;
+  --text-link: var(--primary-color);
+  --text-success: var(--secondary-color);
+  --text-error: var(--accent-red);
+  --text-warning: var(--accent-orange);
+  
+  /* Border Colors */
+  --border-light: #e5e7eb;
+  --border-medium: #d1d5db;
+  --border-dark: #9ca3af;
+  --border-focus: var(--primary-color);
+  --border-error: var(--accent-red);
+  --border-success: var(--secondary-color);
+  
+  /* Shadow Colors */
+  --shadow-light: rgba(0, 0, 0, 0.05);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-dark: rgba(0, 0, 0, 0.15);
+  --shadow-heavy: rgba(0, 0, 0, 0.25);
+  
+  /* Typography */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  
+  /* Font Sizes */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* Spacing Scale */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+  
+  /* Border Radius */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;   /* 2px */
+  --radius-base: 0.25rem;  /* 4px */
+  --radius-md: 0.375rem;   /* 6px */
+  --radius-lg: 0.5rem;     /* 8px */
+  --radius-xl: 0.75rem;    /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
+  --radius-3xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-base: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+  --transition-slower: 500ms ease-in-out;
+  
+  /* Z-Index Scale */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+  
+  /* Layout Dimensions */
+  --header-height: 4rem;        /* 64px */
+  --bottom-nav-height: 4rem;    /* 64px */
+  --sidebar-width: 20rem;       /* 320px */
+  --sidebar-width-collapsed: 4rem; /* 64px */
+  --chat-input-height: 3.5rem;  /* 56px */
+  --max-content-width: 1200px;
+  
+  /* Avatar Sizes */
+  --avatar-xs: 1.5rem;   /* 24px */
+  --avatar-sm: 2rem;     /* 32px */
+  --avatar-base: 2.5rem; /* 40px */
+  --avatar-lg: 3rem;     /* 48px */
+  --avatar-xl: 4rem;     /* 64px */
+  --avatar-2xl: 6rem;    /* 96px */
+  --avatar-3xl: 8rem;    /* 128px */
+  
+  /* Button Heights */
+  --btn-height-sm: 2rem;    /* 32px */
+  --btn-height-base: 2.5rem; /* 40px */
+  --btn-height-lg: 3rem;    /* 48px */
+  --btn-height-xl: 3.5rem;  /* 56px */
+  
+  /* Input Heights */
+  --input-height-sm: 2rem;    /* 32px */
+  --input-height-base: 2.5rem; /* 40px */
+  --input-height-lg: 3rem;    /* 48px */
+  
+  /* Breakpoints (for JavaScript usage) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* Animation Durations */
+  --duration-75: 75ms;
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-700: 700ms;
+  --duration-1000: 1000ms;
+  
+  /* Cubic Bezier Easing Functions */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Gradient Definitions */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-light) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  --gradient-warm: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-red) 100%);
+  --gradient-cool: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-color) 100%);
+  --gradient-overlay: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+  
+  /* Box Shadow Definitions */
+  --shadow-xs: 0 1px 2px 0 var(--shadow-light);
+  --shadow-sm: 0 1px 3px 0 var(--shadow-light), 0 1px 2px 0 var(--shadow-light);
+  --shadow-base: 0 1px 3px 0 var(--shadow-medium), 0 1px 2px 0 var(--shadow-light);
+  --shadow-md: 0 4px 6px -1px var(--shadow-medium), 0 2px 4px -1px var(--shadow-light);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-medium), 0 4px 6px -2px var(--shadow-light);
+  --shadow-xl: 0 20px 25px -5px var(--shadow-medium), 0 10px 10px -5px var(--shadow-light);
+  --shadow-2xl: 0 25px 50px -12px var(--shadow-dark);
+  --shadow-inner: inset 0 2px 4px 0 var(--shadow-light);
+  
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(7, 94, 84, 0.1);
+  --focus-ring-error: 0 0 0 3px rgba(220, 53, 69, 0.1);
+  --focus-ring-success: 0 0 0 3px rgba(37, 211, 102, 0.1);
+  
+  /* Backdrop Filters */
+  --backdrop-blur-sm: blur(4px);
+  --backdrop-blur-base: blur(8px);
+  --backdrop-blur-lg: blur(16px);
+  --backdrop-blur-xl: blur(24px);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"], .theme-dark {
+  /* Background Colors - Dark Theme */
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --bg-tertiary: #374151;
+  --bg-chat: #0f1419;
+  --bg-message-sent: #005c4b;
+  --bg-message-received: #1f2937;
+  --bg-overlay: rgba(0, 0, 0, 0.7);
+  --bg-modal: rgba(0, 0, 0, 0.9);
+  
+  /* Text Colors - Dark Theme */
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #111827;
+  --text-link: var(--secondary-color);
+  --text-success: var(--secondary-light);
+  --text-error: var(--accent-red-light);
+  --text-warning: var(--accent-orange-light);
+  
+  /* Border Colors - Dark Theme */
+  --border-light: #374151;
+  --border-medium: #4b5563;
+  --border-dark: #6b7280;
+  --border-focus: var(--secondary-color);
+  --border-error: var(--accent-red);
+  --border-success: var(--secondary-color);
+  
+  /* Shadow Colors - Dark Theme */
+  --shadow-light: rgba(0, 0, 0, 0.3);
+  --shadow-medium: rgba(0, 0, 0, 0.4);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+  --shadow-heavy: rgba(0, 0, 0, 0.7);
+}
+
+/* High Contrast Theme Variables */
+[data-theme="high-contrast"], .theme-high-contrast {
+  --primary-color: #000000;
+  --primary-light: #333333;
+  --secondary-color: #ffffff;
+  --secondary-light: #f0f0f0;
+  
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f8f8;
+  --bg-tertiary: #e0e0e0;
+  --bg-chat: #ffffff;
+  --bg-message-sent: #000000;
+  --bg-message-received: #f0f0f0;
+  
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-tertiary: #666666;
+  --text-inverse: #ffffff;
+  --text-link: #0000ff;
+  --text-success: #008000;
+  --text-error: #ff0000;
+  --text-warning: #ff8000;
+  
+  --border-light: #cccccc;
+  --border-medium: #999999;
+  --border-dark: #666666;
+  --border-focus: #0000ff;
+  --border-error: #ff0000;
+  --border-success: #008000;
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+    --transition-slower: 0ms;
+    
+    --duration-75: 0ms;
+    --duration-100: 0ms;
+    --duration-150: 0ms;
+    --duration-200: 0ms;
+    --duration-300: 0ms;
+    --duration-500: 0ms;
+    --duration-700: 0ms;
+    --duration-1000: 0ms;
+  }
+}
+
+/* Print Media Variables */
+@media print {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #ffffff;
+    --bg-chat: #ffffff;
+    --bg-message-sent: #ffffff;
+    --bg-message-received: #ffffff;
+    
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-tertiary: #666666;
+    --text-inverse: #000000;
+    --text-link: #000000;
+    --text-success: #000000;
+    --text-error: #000000;
+    --text-warning: #000000;
+    
+    --border-light: #cccccc;
+    --border-medium: #999999;
+    --border-dark: #666666;
+    
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-base: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+    --shadow-2xl: none;
+    --shadow-inner: none;
+  }
+}
+
+/* Custom Properties for Dynamic Values */
+:root {
+  /* Viewport-based units for responsive design */
+  --vh: 1vh;
+  --vw: 1vw;
+  --vmin: 1vmin;
+  --vmax: 1vmax;
+  
+  /* Dynamic spacing based on viewport */
+  --space-fluid-sm: clamp(0.5rem, 2vw, 1rem);
+  --space-fluid-md: clamp(1rem, 4vw, 2rem);
+  --space-fluid-lg: clamp(2rem, 6vw, 4rem);
+  --space-fluid-xl: clamp(3rem, 8vw, 6rem);
+  
+  /* Dynamic font sizes */
+  --font-size-fluid-sm: clamp(0.875rem, 2vw, 1rem);
+  --font-size-fluid-base: clamp(1rem, 2.5vw, 1.125rem);
+  --font-size-fluid-lg: clamp(1.125rem, 3vw, 1.5rem);
+  --font-size-fluid-xl: clamp(1.5rem, 4vw, 2.25rem);
+  --font-size-fluid-2xl: clamp(2rem, 5vw, 3rem);
+  
+  /* Container queries support */
+  --container-xs: 20rem;   /* 320px */
+  --container-sm: 24rem;   /* 384px */
+  --container-md: 28rem;   /* 448px */
+  --container-lg: 32rem;   /* 512px */
+  --container-xl: 36rem;   /* 576px */
+  --container-2xl: 42rem;  /* 672px */
+  --container-3xl: 48rem;  /* 768px */
+  --container-4xl: 56rem;  /* 896px */
+  --container-5xl: 64rem;  /* 1024px */
+  --container-6xl: 72rem;  /* 1152px */
+  --container-7xl: 80rem;  /* 1280px */
+}
+
+/* Environment Variables for Safe Area (iOS) */
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0);
+  --safe-area-inset-right: env(safe-area-inset-right, 0);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0);
+  --safe-area-inset-left: env(safe-area-inset-left, 0);
+}
+
+/* Component-specific Custom Properties */
+:root {
+  /* Loading Screen */
+  --loading-bg: var(--bg-primary);
+  --loading-text: var(--text-secondary);
+  --loading-spinner: var(--primary-color);
+  
+  /* Authentication Forms */
+  --auth-bg: var(--bg-primary);
+  --auth-form-bg: var(--bg-secondary);
+  --auth-input-bg: var(--bg-primary);
+  --auth-input-border: var(--border-light);
+  --auth-input-focus: var(--border-focus);
+  
+  /* Chat Interface */
+  --chat-bg: var(--bg-chat);
+  --chat-header-bg: var(--primary-color);
+  --chat-input-bg: var(--bg-primary);
+  --chat-message-sent-bg: var(--bg-message-sent);
+  --chat-message-received-bg: var(--bg-message-received);
+  
+  /* Call Interface */
+  --call-bg: var(--bg-primary);
+  --call-controls-bg: rgba(0, 0, 0, 0.8);
+  --call-button-bg: rgba(255, 255, 255, 0.2);
+  --call-button-hover: rgba(255, 255, 255, 0.3);
+  --call-end-button-bg: var(--accent-red);
+  
+  /* Navigation */
+  --nav-bg: var(--bg-primary);
+  --nav-border: var(--border-light);
+  --nav-item-active: var(--primary-color);
+  --nav-item-inactive: var(--text-tertiary);
+  
+  /* Modal */
+  --modal-bg: var(--bg-primary);
+  --modal-backdrop: var(--bg-modal);
+  --modal-border: var(--border-light);
+  --modal-shadow: var(--shadow-2xl);
+  
+  /* Toast Notifications */
+  --toast-bg: var(--bg-secondary);
+  --toast-border: var(--border-medium);
+  --toast-shadow: var(--shadow-lg);
+  --toast-success-bg: var(--secondary-color);
+  --toast-error-bg: var(--accent-red);
+  --toast-warning-bg: var(--accent-orange);
+  --toast-info-bg: var(--accent-blue);
+}
+
+/* Utility Classes for Custom Properties */
+.var-primary { color: var(--primary-color); }
+.var-secondary { color: var(--secondary-color); }
+.var-accent-blue { color: var(--accent-blue); }
+.var-accent-red { color: var(--accent-red); }
+.var-accent-orange { color: var(--accent-orange); }
+.var-accent-purple { color: var(--accent-purple); }
+
+.bg-var-primary { background-color: var(--primary-color); }
+.bg-var-secondary { background-color: var(--secondary-color); }
+.bg-var-accent-blue { background-color: var(--accent-blue); }
+.bg-var-accent-red { background-color: var(--accent-red); }
+.bg-var-accent-orange { background-color: var(--accent-orange); }
+.bg-var-accent-purple { background-color: var(--accent-purple); }
+
+.border-var-primary { border-color: var(--primary-color); }
+.border-var-secondary { border-color: var(--secondary-color); }
+.border-var-light { border-color: var(--border-light); }
+.border-var-medium { border-color: var(--border-medium); }
+.border-var-dark { border-color: var(--border-dark); }
+
